@@ -45,6 +45,8 @@ jobs:
       VOZ_RITMO: ${{ vars.VOZ_RITMO || '+6%' }}
       AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
       AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION || 'brazilsouth' }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      TIKTOK_IA: ${{ vars.TIKTOK_IA || 'si' }}
       MUSICA: ${{ vars.MUSICA || 'si' }}
     steps:
       - name: ¿Toca hoy?

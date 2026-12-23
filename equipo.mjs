@@ -183,14 +183,14 @@ async function publicar(id, outDir) {
       const archivo = path.join(outDir, post.archivo);
       for (let intento = 1; intento <= 2 && !tiktok?.ok; intento++) {
         try {
-          const r = await tt.subirVideo(archivo, post.ig, log);
+          const r = await tt.subirVideo(archivo, post.ig, log, { comercial: true });
           const hora = new Date().toLocaleTimeString('es-CL', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false });
           tiktok = { ok: true, ...r, hora };
           log('TikTok:', JSON.stringify(r));
         } catch (e) {
           tiktok = { ok: false, error: e.message };
           log('ERROR TikTok:', e.message);
-          if (/spam_risk|scope|access_token_invalid|invalid_grant|unaudited/i.test(e.message)) break;
+          if (/^Buffer:|spam_risk|scope|access_token_invalid|invalid_grant|unaudited/i.test(e.message)) break;
           if (intento === 1) await new Promise((s) => setTimeout(s, 60000));
         }
       }
@@ -201,9 +201,11 @@ async function publicar(id, outDir) {
     }
     salida.tiktok = tiktok;
   }
-  const lineasTikTok = !conTikTok ? [] : tiktok?.ok
+  const lineasTikTok = !conTikTok ? [] : tiktok?.ok && tiktok.modo === 'buffer'
+    ? ['', `📱 TikTok ✅ ${tiktok.link || 'publicado'}`]
+    : tiktok?.ok
     ? ['', '———', `📱 TIKTOK: el video ya está en tu bandeja de TikTok (llegó a las ${tiktok.hora}). Ábrelo en la app (Bandeja de entrada → Notificaciones del sistema), pega el "Texto publicado" de abajo y toca Publicar.`]
-    : ['', '———', `📱 TIKTOK: el video no llegó a tu bandeja de TikTok${tiktok?.error ? ': ' + tiktok.error : '.'}`];
+    : ['', '———', `📱 TIKTOK: el video no se publicó en TikTok${tiktok?.error ? ': ' + tiktok.error : '.'}`];
   const historias = p.productos.map((x, i) => `${i + 1}. ${x.nombre}: ${x.enlace}`).join('\n');
   salida.correo = {
     asunto: (salida.ok ? `Marea · equipo ${p.especie} publicado${salida.hora ? ' a las ' + salida.hora : ''}: falta la historia con enlace` : `Marea · no se pudo publicar el equipo de ${p.especie} ⚠️`) + (tiktok?.ok && tiktok.modo === 'borrador' ? ' · TikTok en tu bandeja' : ''),

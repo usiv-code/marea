@@ -3,7 +3,9 @@
 //   desde la app con un toque (ahí se le puede poner música en tendencia).
 // Modo "directo": publica solo. TikTok lo permite en público SOLO después de auditar la app;
 //   sin auditoría queda privado ("solo yo").
+// Si existe BUFFER_API_KEY, todo va por Buffer (buffer.mjs): publica solo y en público.
 import fs from 'node:fs';
+import { bufferActivo, publicarEnBuffer } from './buffer.mjs';
 
 const API = 'https://open.tiktokapis.com/v2';
 export const REDIRECT_URI = process.env.TIKTOK_REDIRECT_URI || 'https://marea.usiv.cl/tiktok/';
@@ -17,7 +19,7 @@ const cfg = () => ({
   modo: (process.env.TIKTOK_MODO || 'borrador').toLowerCase(),
   nuevoRefresh: process.env.TIKTOK_REFRESH_NUEVO_ARCHIVO || '',
 });
-export const tiktokActivo = () => { const c = cfg(); return !!(c.key && c.secret && c.refresh); };
+export const tiktokActivo = () => { const c = cfg(); return bufferActivo() || !!(c.key && c.secret && c.refresh); };
 
 export function urlAutorizacion(clientKey, state = 'marea') {
   const p = new URLSearchParams({ client_key: clientKey, scope: SCOPES, response_type: 'code', redirect_uri: REDIRECT_URI, state });
@@ -66,11 +68,11 @@ async function api(ruta, at, body) {
 }
 
 /** Sube un mp4. Devuelve { modo, publish_id }. */
-export async function subirVideo(archivo, titulo, log = console.log) {
+export async function subirVideo(archivo, titulo, log = console.log, opciones = {}) {
   // Mantiene vivo el proceso mientras dura la subida: si una conexión se corta sin respuesta,
   // los límites de tiempo alcanzan a dar un error en vez de que node termine en silencio.
   const vivo = setInterval(() => {}, 1000);
-  try { return await subirVideoInterno(archivo, titulo, log); } finally { clearInterval(vivo); }
+  try { return bufferActivo() ? await publicarEnBuffer(archivo, titulo, log, opciones) : await subirVideoInterno(archivo, titulo, log); } finally { clearInterval(vivo); }
 }
 
 async function subirVideoInterno(archivo, titulo, log) {

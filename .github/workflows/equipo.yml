@@ -45,6 +45,8 @@ jobs:
       PUBLIC_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
       MODO: ${{ github.event.inputs.modo || 'publicar' }}
       FORMATO: ${{ github.event.inputs.formato || 'reel' }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      TIKTOK_IA: ${{ vars.TIKTOK_IA || 'si' }}
       TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
       TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
       TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}

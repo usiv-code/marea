@@ -17,6 +17,7 @@ import * as tut from './tutoriales.mjs';
 import * as audio from './audio.mjs';
 import * as vinst from './video-instalar.mjs';
 import * as tiktok from './tiktok.mjs';
+import { bufferActivo } from './buffer.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const args = new Set(process.argv.slice(2));
@@ -130,7 +131,7 @@ function guardarResultado(hoy, outDir, errorGeneral, posts = []) {
       '', '———', 'Copia y pega en WhatsApp:', '', wsp,
       ...(tiktokBandeja ? ['', '———', `📱 TIKTOK: el video de hoy ya está en tu bandeja de TikTok (llegó ${tiktokBandeja.hora ? 'a las ' + tiktokBandeja.hora : 'hoy'}).`,
         'Ábrelo en la app (Bandeja de entrada → Notificaciones del sistema), pega este texto y toca Publicar:', '', tiktokBandeja.texto] : []),
-      ...(tiktokManual ? ['', '———', `📱 TIKTOK: hoy el video no llegó a tu bandeja de TikTok${tiktokManual.motivo ? ': ' + tiktokManual.motivo.slice(0, 200) : '.'}`,
+      ...(tiktokManual ? ['', '———', `📱 TIKTOK: hoy el video no se publicó en TikTok${tiktokManual.motivo ? ': ' + tiktokManual.motivo.slice(0, 200) : '.'}`,
         `Video: ${tiktokManual.video}`] : []),
       ...(!okRedes && principal ? ['', '———', 'Texto del reel para publicar a mano:', '', principal.ig] : []),
     ].join('\n'),
@@ -800,13 +801,13 @@ export async function publicar(hoy, outDir, posts) {
           try { r = await tiktok.subirVideo(path.join(outDir, post.archivo), post.ig, log); }
           catch (e1) {
             // Reintento único tras 60 s, salvo bloqueos que no se arreglan reintentando.
-            if (/spam_risk|scope|access_token_invalid|invalid_grant|unaudited/i.test(e1.message)) throw e1;
+            if (/^Buffer:|spam_risk|scope|access_token_invalid|invalid_grant|unaudited/i.test(e1.message)) throw e1;
             log('TikTok falló, reintento en 60 s:', e1.message);
             await new Promise((s) => setTimeout(s, 60000));
             r = await tiktok.subirVideo(path.join(outDir, post.archivo), post.ig, log);
           }
           log(`TikTok ${r.modo}: ${r.status} (${r.publish_id})`);
-          resultados.push({ tipo: `TikTok · ${tipoPost(post)}`, archivo: post.archivo, estado: 'publicado', modo: r.modo, link: r.modo === 'borrador' ? 'En tu bandeja de TikTok: ábrelo y toca Publicar' : '' });
+          resultados.push({ tipo: `TikTok · ${tipoPost(post)}`, archivo: post.archivo, estado: 'publicado', modo: r.modo, link: r.modo === 'borrador' ? 'En tu bandeja de TikTok: ábrelo y toca Publicar' : r.link || '' });
         } catch (e) {
           log('ERROR TikTok:', e.message);
           const error = /spam_risk_too_many_pending_share/.test(e.message)
@@ -846,10 +847,16 @@ async function main() {
         log('ERROR Instagram:', e.message); process.exitCode = 1;
       }
     }
+    // TikTok: solo con una publicación nueva y solo por Buffer (publica sin pasos a mano).
+    if (salida.estado === 'publicado' && bufferActivo()) {
+      try { salida.tiktok = { ok: true, ...(await tiktok.subirVideo(path.join(path.dirname(f), post.archivo), post.ig, log)) }; }
+      catch (e) { salida.tiktok = { ok: false, error: e.message }; log('ERROR TikTok:', e.message); }
+    }
     salida.correo = {
       asunto: salida.ok ? `Marea Educa · publicado ${hoy}${salida.hora ? ' a las ' + salida.hora : ''} ✅` : `Marea Educa · no se pudo publicar (${hoy}) ⚠️`,
       texto: [salida.ok ? `🌙 Reel educativo de la noche: ${salida.hora ?? ''} · Instagram ✅ ${salida.link ?? ''}` : `❌ ${salida.error}`,
         salida.ok ? '📘 Facebook lo comparte automáticamente desde Instagram.' : '',
+        ...(salida.tiktok ? [salida.tiktok.ok ? `📱 TikTok ✅ ${salida.tiktok.link}` : `📱 TikTok ❌ ${salida.tiktok.error}`] : []),
         '', '———', 'Texto del reel (sirve también para TikTok):', '', post.ig, '', `Video: ${cfg.publicUrl}/${post.archivo}`].join('\n'),
     };
     fs.writeFileSync(path.join(path.dirname(f), `resultado-educativo-${hoy}.json`), JSON.stringify(salida, null, 1));

@@ -1,0 +1,54 @@
+# Marea · prueba de TikTok por Buffer. "revisar" no publica nada; "publicar" publica en TikTok el reel de hoy.
+name: Probar TikTok por Buffer
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'revisar = solo comprueba la conexión · publicar = publica el reel de hoy en TikTok'
+        type: choice
+        default: 'revisar'
+        options: ['revisar', 'publicar']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: parte-diario
+  cancel-in-progress: false
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: America/Santiago
+      PUBLIC_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      TIKTOK_IA: ${{ vars.TIKTOK_IA || 'si' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Revisar la conexión
+        run: |
+          [ -n "$BUFFER_API_KEY" ] || { echo "Falta el secreto BUFFER_API_KEY"; exit 1; }
+          node buffer.mjs --revisar
+      - name: Publicar el reel de hoy
+        if: inputs.modo == 'publicar'
+        run: |
+          HOY=$(date +%F)
+          curl -sfL -o /tmp/posts.json "$PUBLIC_URL/posts-$HOY.json" || { echo "Aún no hay reel de hoy ($HOY)"; exit 1; }
+          cat > /tmp/prueba.mjs <<'JS'
+          import fs from 'node:fs';
+          const { publicarEnBuffer } = await import(process.env.GITHUB_WORKSPACE + '/buffer.mjs');
+          const posts = JSON.parse(fs.readFileSync('/tmp/posts.json', 'utf8'));
+          const p = posts.find((x) => x.reel);
+          if (!p) throw new Error('Hoy no hay reel');
+          const r = await fetch(process.env.PUBLIC_URL + '/' + p.archivo);
+          if (!r.ok) throw new Error('No pude bajar el reel: HTTP ' + r.status);
+          fs.writeFileSync('/tmp/reel.mp4', Buffer.from(await r.arrayBuffer()));
+          console.log('Resultado:', JSON.stringify(await publicarEnBuffer('/tmp/reel.mp4', p.ig)));
+          JS
+          node /tmp/prueba.mjs

@@ -58,6 +58,8 @@ jobs:
       AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION || 'brazilsouth' }}
       FORMATO_POSTS: ${{ vars.FORMATO_POSTS || 'reel' }}
       # TikTok (opcional: se activa cuando existen los 3 secretos)
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      TIKTOK_IA: ${{ vars.TIKTOK_IA || 'si' }}
       TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
       TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
       TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
@@ -215,7 +217,7 @@ jobs:
             const r=require('$F');
             const okR=(r.okRedes??r.ok); const titulo='Marea · publicación del '+r.fecha+(okR?' ✅':' ⚠️ (publicar a mano)');
             const cuerpo=['**Copia y pega en WhatsApp:**','','\x60\x60\x60',r.wsp||'','\x60\x60\x60','','---','',(r.estado||r.error||'').replace(/\n/g,'  \n'),
-              ...(okR?[]:['','**Texto del reel para publicar a mano:**','','\x60\x60\x60',r.caption||'','\x60\x60\x60']),...(r.tiktokBandeja?['','**📱 TikTok:** el video ya está en tu bandeja de TikTok. Ábrelo, pega este texto y toca Publicar:','','\x60\x60\x60',r.tiktokBandeja.texto,'\x60\x60\x60']:[]),...(r.tiktokManual?['','**📱 TikTok:** hoy el video no llegó a tu bandeja'+(r.tiktokManual.motivo?': '+r.tiktokManual.motivo:'.')]:[])].join('\n');
+              ...(okR?[]:['','**Texto del reel para publicar a mano:**','','\x60\x60\x60',r.caption||'','\x60\x60\x60']),...(r.tiktokBandeja?['','**📱 TikTok:** el video ya está en tu bandeja de TikTok. Ábrelo, pega este texto y toca Publicar:','','\x60\x60\x60',r.tiktokBandeja.texto,'\x60\x60\x60']:[]),...(r.tiktokManual?['','**📱 TikTok:** hoy el video no se publicó'+(r.tiktokManual.motivo?': '+r.tiktokManual.motivo:'.')]:[])].join('\n');
             require('fs').writeFileSync('/tmp/aviso.md',cuerpo);require('fs').writeFileSync('/tmp/titulo.txt',titulo);"
           gh issue create --repo "$GITHUB_REPOSITORY" --title "$(cat /tmp/titulo.txt)" --body-file /tmp/aviso.md --assignee "$GITHUB_REPOSITORY_OWNER" \
             || gh issue create --repo "$GITHUB_REPOSITORY" --title "$(cat /tmp/titulo.txt)" --body-file /tmp/aviso.md

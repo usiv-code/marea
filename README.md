@@ -206,7 +206,18 @@ Cada reel sale con **voz en off** y **música de fondo**, y la música baja sola
 
 > La API de Instagram no permite usar la biblioteca de música de Instagram, porque esa música está licenciada solo dentro de la app. Por eso el audio va incrustado en el video. En TikTok, en modo borrador, puedes cambiar la música por una en tendencia antes de publicar.
 
-## TikTok (automático)
+## TikTok por Buffer (el que se usa)
+
+TikTok rechazó la app propia (22 dic 2026): no acepta apps que solo publican en la cuenta de su dueño. Los reels salen por **Buffer**, solos y en público.
+
+1. En **publish.buffer.com/settings/channels**, conecta el TikTok **@mareausiv**.
+2. En **publish.buffer.com/settings/api**, crea una clave con lectura y escritura de `account`, `posts` y `assets`.
+3. En GitHub → **marea → Settings → Secrets and variables → Actions**, guárdala como `BUFFER_API_KEY`.
+4. **Actions → Probar TikTok por Buffer**: en `revisar` comprueba la conexión; en `publicar` publica el reel de hoy.
+
+Sin `BUFFER_API_KEY` se usa el modo antiguo de abajo. Los videos se marcan como hechos con IA por la voz sintética (variable `TIKTOK_IA=no` para quitarlo), y los de Equipo, como contenido promocional.
+
+## TikTok con app propia (modo antiguo)
 
 El robot sube cada reel a TikTok con la API oficial (*Content Posting API*).
 
