@@ -5,34 +5,30 @@
  "error": null,
  "resultados": [
   {
-   "hora": "07:05",
    "tipo": "Reel",
    "archivo": "reel-2026-12-24.mp4",
    "estado": "publicado",
-   "id": "18110285150361323",
+   "hora": "07:05",
    "link": "https://www.instagram.com/reel/DhU8ltAuBvJ/"
   },
   {
-   "hora": "07:06",
    "tipo": "Historia",
    "archivo": "reel-2026-12-24.mp4",
    "estado": "publicado",
-   "id": "18018536558996991"
+   "hora": "07:06"
   },
   {
-   "hora": "07:08",
    "tipo": "TikTok · Reel",
    "archivo": "reel-2026-12-24.mp4",
    "estado": "publicado",
-   "modo": "buffer",
+   "hora": "07:08",
    "link": "https://tiktok.com/@mareausiv/video/7722809864929430836"
   },
   {
-   "hora": "07:12",
    "tipo": "Tip",
    "archivo": "tip-2026-12-24.mp4",
    "estado": "publicado",
-   "id": "18164496016513978",
+   "hora": "07:12",
    "link": "https://www.instagram.com/reel/DhU9VNziJLZ/"
   },
   {
@@ -42,11 +38,10 @@
    "hora": "07:06"
   },
   {
-   "hora": "07:12",
    "tipo": "TikTok · Tip",
    "archivo": "tip-2026-12-24.mp4",
    "estado": "publicado",
-   "modo": "buffer",
+   "hora": "07:12",
    "link": "https://tiktok.com/@mareausiv/video/7722811261632679175"
   }
  ],
