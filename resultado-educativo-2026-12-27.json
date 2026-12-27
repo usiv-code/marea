@@ -1,0 +1,19 @@
+{
+ "fecha": "2026-12-27",
+ "tipo": "educativo",
+ "tema": "acidificacion",
+ "archivo": "educativo-2026-12-27.mp4",
+ "ok": true,
+ "estado": "publicado",
+ "id": "18035678003860183",
+ "hora": "20:04",
+ "link": "https://www.instagram.com/reel/DheEGgSB5LF/",
+ "tiktok": {
+  "ok": false,
+  "error": "Buffer: hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: layapausiv=6b2ff46301be4a856c0b472e, mareausiv=6b2bed4d01be4a856cc9e15d"
+ },
+ "correo": {
+  "asunto": "Marea Educa · publicado 2026-12-27 a las 20:04 ✅",
+  "texto": "🌙 Reel educativo de la noche: 20:04 · Instagram ✅ https://www.instagram.com/reel/DheEGgSB5LF/\n📘 Facebook lo comparte automáticamente desde Instagram.\n📱 TikTok ❌ Buffer: hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: layapausiv=6b2ff46301be4a856c0b472e, mareausiv=6b2bed4d01be4a856cc9e15d\n\n———\nTexto del reel (sirve también para TikTok):\n\n🧪 La acidificación del mar\n\n¿Sabías que el océano absorbe parte del CO₂ que emitimos?\n\n• El océano absorbe parte del CO₂ que emitimos\n• El agua se vuelve más ácida\n• Afecta a choritos, ostras y locos\n\n¿Qué puedes hacer tú?\n✓ Reduce tu huella: comparte el auto a la playa\n✓ Apoya la acuicultura y pesca responsables\n✓ Infórmate con fuentes científicas\n\n📚 Fuente: IPCC · Ministerio del Medio Ambiente\nVedas, tallas y la mejor hora para pescar en marea.usiv.cl (link en la bio)\n\n🎵 Música: “Local Forecast - Elevator”, Kevin MacLeod (incompetech.com) · CC BY 4.0\n\n#mareaeduca #cambioclimatico #marchileno #pescachile #pescaresponsable #mareausiv\n\nVideo: https://usiv-code.github.io/marea/educativo-2026-12-27.mp4"
+ }
+}
