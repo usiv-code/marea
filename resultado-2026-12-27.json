@@ -1,0 +1,64 @@
+{
+ "fecha": "2026-12-27",
+ "ok": false,
+ "okRedes": true,
+ "error": null,
+ "resultados": [
+  {
+   "hora": "07:05",
+   "tipo": "Reel",
+   "archivo": "reel-2026-12-27.mp4",
+   "estado": "publicado",
+   "id": "18146262124722991",
+   "link": "https://www.instagram.com/reel/Dhcq8oTB_0u/"
+  },
+  {
+   "hora": "07:05",
+   "tipo": "Historia",
+   "archivo": "reel-2026-12-27.mp4",
+   "estado": "publicado",
+   "id": "18350595718261009"
+  },
+  {
+   "hora": "07:05",
+   "tipo": "TikTok · Reel",
+   "archivo": "reel-2026-12-27.mp4",
+   "estado": "error",
+   "error": "Buffer: hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: layapausiv=6b2ff46301be4a856c0b472e, mareausiv=6b2bed4d01be4a856cc9e15d"
+  },
+  {
+   "hora": "07:10",
+   "tipo": "Reel tutorial",
+   "archivo": "tutorial-senuelos-2026-12-27.mp4",
+   "estado": "publicado",
+   "id": "18666334900059566",
+   "link": "https://www.instagram.com/reel/DhcriiECeQ8/"
+  },
+  {
+   "tipo": "Historia",
+   "archivo": "tutorial-senuelos-2026-12-27.mp4",
+   "estado": "publicado",
+   "hora": "07:05"
+  },
+  {
+   "hora": "07:10",
+   "tipo": "TikTok · Reel tutorial",
+   "archivo": "tutorial-senuelos-2026-12-27.mp4",
+   "estado": "error",
+   "error": "Buffer: hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: layapausiv=6b2ff46301be4a856c0b472e, mareausiv=6b2bed4d01be4a856cc9e15d"
+  }
+ ],
+ "wsp": "🎣 *Parte de pesca de hoy · Marea*\n\n🏖️ Parte de hoy en Desembocadura Río Maule: 67/100 👍 (bueno). La mejor ventana es de 10:00 a 12:00, con marea subiendo y viento suave. ⚠️ Precaución desde las 13:00: Ráfagas de 43 km/h. Asegura tu equipo.\n\n¿Quién va? 👇\nRevisa tu playa, la marea y el color del agua en 👉 marea.usiv.cl\n📲 Síguenos en IG y TikTok @mareausiv",
+ "estado": "⚠️ Hubo problemas con la publicación de hoy.\n✅ Reel: publicado a las 07:05\nhttps://www.instagram.com/reel/Dhcq8oTB_0u/\n✅ Historia: publicado a las 07:05\n❌ TikTok · Reel: error (Buffer: hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: layapausiv=6b2ff46301be4a856c0b472e, mareausiv=6b2bed4d)\n✅ Reel tutorial: publicado a las 07:10\nhttps://www.instagram.com/reel/DhcriiECeQ8/\n✅ Historia: publicado a las 07:05\n❌ TikTok · Reel tutorial: error (Buffer: hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: layapausiv=6b2ff46301be4a856c0b472e, mareausiv=6b2bed4d)\nReel/imagen de hoy: https://usiv-code.github.io/marea/reel-2026-12-27.mp4",
+ "caption": "🏖️ Parte de hoy en Desembocadura Río Maule: 67/100 👍 (bueno). La mejor ventana es de 10:00 a 12:00, con marea subiendo y viento suave. ⚠️ Precaución desde las 13:00: Ráfagas de 43 km/h. Asegura tu equipo.\n\n¿Quién va? 👇 Revisa tu playa en marea.usiv.cl (link en la bio)\n\n🎵 Música: “Wholesome”, Kevin MacLeod (incompetech.com) · CC BY 4.0\n\n#pesca #pescachile #desembocadurariomaule #partedepesca #pescadeorilla",
+ "tiktokManual": {
+  "video": "https://usiv-code.github.io/marea/reel-2026-12-27.mp4",
+  "texto": "🏖️ Parte de hoy en Desembocadura Río Maule: 67/100 👍 (bueno). La mejor ventana es de 10:00 a 12:00, con marea subiendo y viento suave. ⚠️ Precaución desde las 13:00: Ráfagas de 43 km/h. Asegura tu equipo.\n\n¿Quién va? 👇 Revisa tu playa en marea.usiv.cl (link en mi perfil)\n\n🎵 Música: “Wholesome”, Kevin MacLeod (incompetech.com) · CC BY 4.0\n\n#pesca #pescachile #desembocadurariomaule #partedepesca #pescadeorilla",
+  "motivo": "Buffer: hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: layapausiv=6b2ff46301be4a856c0b472e, mareausiv=6b2bed4d01be4a856cc9e15d"
+ },
+ "tiktokBandeja": null,
+ "correo": {
+  "asunto": "Marea · publicado 2026-12-27 a las 07:05 ✅",
+  "texto": "📅 Publicado hoy:\n07:05 · Instagram Reel ✅ https://www.instagram.com/reel/Dhcq8oTB_0u/\n07:05 · Instagram Historia ✅\nTikTok · Reel ❌ Buffer: hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: layapausiv=6b2ff46301be4a856c0b472e, mareausiv=6b2bed4d01be4a856cc9e15d\n07:10 · Instagram Reel tutorial ✅ https://www.instagram.com/reel/DhcriiECeQ8/\n07:05 · Instagram Historia ✅\nTikTok · Reel tutorial ❌ Buffer: hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: layapausiv=6b2ff46301be4a856c0b472e, mareausiv=6b2bed4d01be4a856cc9e15d\n📘 Facebook: la página Marea lo comparte automáticamente desde Instagram, a la misma hora.\n\n———\nCopia y pega en WhatsApp:\n\n🎣 *Parte de pesca de hoy · Marea*\n\n🏖️ Parte de hoy en Desembocadura Río Maule: 67/100 👍 (bueno). La mejor ventana es de 10:00 a 12:00, con marea subiendo y viento suave. ⚠️ Precaución desde las 13:00: Ráfagas de 43 km/h. Asegura tu equipo.\n\n¿Quién va? 👇\nRevisa tu playa, la marea y el color del agua en 👉 marea.usiv.cl\n📲 Síguenos en IG y TikTok @mareausiv\n\n———\n📱 TIKTOK: hoy el video no se publicó en TikTok: Buffer: hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: layapausiv=6b2ff46301be4a856c0b472e, mareausiv=6b2bed4d01be4a856cc9e15d\nVideo: https://usiv-code.github.io/marea/reel-2026-12-27.mp4"
+ }
+}
