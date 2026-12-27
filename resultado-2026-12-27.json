@@ -5,33 +5,30 @@
  "error": null,
  "resultados": [
   {
-   "hora": "07:05",
    "tipo": "Reel",
    "archivo": "reel-2026-12-27.mp4",
    "estado": "publicado",
-   "id": "18146262124722991",
+   "hora": "07:05",
    "link": "https://www.instagram.com/reel/Dhcq8oTB_0u/"
   },
   {
-   "hora": "07:05",
    "tipo": "Historia",
    "archivo": "reel-2026-12-27.mp4",
    "estado": "publicado",
-   "id": "18350595718261009"
+   "hora": "07:05"
   },
   {
-   "hora": "07:05",
+   "hora": "07:34",
    "tipo": "TikTok · Reel",
    "archivo": "reel-2026-12-27.mp4",
    "estado": "error",
    "error": "Buffer: hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: layapausiv=6b2ff46301be4a856c0b472e, mareausiv=6b2bed4d01be4a856cc9e15d"
   },
   {
-   "hora": "07:10",
    "tipo": "Reel tutorial",
    "archivo": "tutorial-senuelos-2026-12-27.mp4",
    "estado": "publicado",
-   "id": "18666334900059566",
+   "hora": "07:10",
    "link": "https://www.instagram.com/reel/DhcriiECeQ8/"
   },
   {
@@ -41,7 +38,7 @@
    "hora": "07:05"
   },
   {
-   "hora": "07:10",
+   "hora": "07:34",
    "tipo": "TikTok · Reel tutorial",
    "archivo": "tutorial-senuelos-2026-12-27.mp4",
    "estado": "error",
