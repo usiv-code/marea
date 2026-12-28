@@ -38,10 +38,13 @@ export async function canalTikTok() {
     const { channels } = await gql('query($id: OrganizationId!) { channels(input: { organizationId: $id }) { id name service isQueuePaused } }', { id: o.id });
     canales.push(...channels.filter((c) => c.service === 'tiktok').map((c) => ({ ...c, org: o.id })));
   }
+  // La cuenta de Buffer es compartida con La Yapa: sin BUFFER_CANAL_ID se usa el canal que se llama mareausiv.
   const pedido = process.env.BUFFER_CANAL_ID;
-  const elegido = pedido ? canales.find((c) => c.id === pedido) : canales[0];
+  const nombre = (process.env.BUFFER_CANAL_NOMBRE || 'mareausiv').toLowerCase();
+  const porNombre = canales.find((c) => (c.name || '').toLowerCase().includes(nombre));
+  const elegido = pedido ? canales.find((c) => c.id === pedido) : porNombre || (canales.length === 1 ? canales[0] : null);
+  if (!elegido && canales.length > 1) throw fallo('hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: ' + canales.map((c) => `${c.name}=${c.id}`).join(', '));
   if (!elegido) throw fallo('no hay un canal de TikTok conectado (publish.buffer.com/settings/channels)');
-  if (!pedido && canales.length > 1) throw fallo('hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: ' + canales.map((c) => `${c.name}=${c.id}`).join(', '));
   return elegido;
 }
 
