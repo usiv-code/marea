@@ -1,0 +1,51 @@
+{
+ "fecha": "2026-12-28",
+ "ok": false,
+ "okRedes": true,
+ "error": null,
+ "resultados": [
+  {
+   "hora": "07:05",
+   "tipo": "Reel",
+   "archivo": "reel-2026-12-28.mp4",
+   "estado": "publicado",
+   "id": "18124852100059343",
+   "link": "https://www.instagram.com/reel/DhfPu8rpdd6/"
+  },
+  {
+   "hora": "07:05",
+   "tipo": "Historia",
+   "archivo": "reel-2026-12-28.mp4",
+   "estado": "publicado",
+   "id": "18017222966989768"
+  },
+  {
+   "hora": "07:05",
+   "tipo": "TikTok · Reel",
+   "archivo": "reel-2026-12-28.mp4",
+   "estado": "error",
+   "error": "Buffer: hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: layapausiv=6b2ff46301be4a856c0b472e, mareausiv=6b2bed4d01be4a856cc9e15d"
+  },
+  {
+   "hora": "07:08",
+   "tipo": "Especie de la semana",
+   "archivo": "especie-sierra-2026-12-28.jpg",
+   "estado": "publicado",
+   "id": "17926210518240990",
+   "link": "https://www.instagram.com/p/DhfQN5kj8mN/"
+  }
+ ],
+ "wsp": "🎣 *Parte de pesca de hoy · Marea*\n\n🏖️ Parte de hoy en Costanera de Niebla: 81/100 🔥 (excelente). La mejor ventana es de 07:00 a 09:00, con marea bajando y amanecer. ⚠️ Alerta: no recomendado desde las 15:00: Ráfagas de 53 km/h: condiciones peligrosas.\n\n¿Quién va? 👇\nRevisa tu playa, la marea y el color del agua en 👉 marea.usiv.cl\n📲 Síguenos en IG y TikTok @mareausiv",
+ "estado": "⚠️ Hubo problemas con la publicación de hoy.\n✅ Reel: publicado a las 07:05\nhttps://www.instagram.com/reel/DhfPu8rpdd6/\n✅ Historia: publicado a las 07:05\n❌ TikTok · Reel: error (Buffer: hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: layapausiv=6b2ff46301be4a856c0b472e, mareausiv=6b2bed4d)\n✅ Especie de la semana: publicado a las 07:08\nhttps://www.instagram.com/p/DhfQN5kj8mN/\nReel/imagen de hoy: https://usiv-code.github.io/marea/reel-2026-12-28.mp4",
+ "caption": "🏖️ Parte de hoy en Costanera de Niebla: 81/100 🔥 (excelente). La mejor ventana es de 07:00 a 09:00, con marea bajando y amanecer. ⚠️ Alerta: no recomendado desde las 15:00: Ráfagas de 53 km/h: condiciones peligrosas.\n\n¿Quién va? 👇 Revisa tu playa en marea.usiv.cl (link en la bio)\n\n🎵 Música: “Life of Riley”, Kevin MacLeod (incompetech.com) · CC BY 4.0\n\n#pesca #pescachile #costaneradeniebla #partedepesca #pescadeorilla",
+ "tiktokManual": {
+  "video": "https://usiv-code.github.io/marea/reel-2026-12-28.mp4",
+  "texto": "🏖️ Parte de hoy en Costanera de Niebla: 81/100 🔥 (excelente). La mejor ventana es de 07:00 a 09:00, con marea bajando y amanecer. ⚠️ Alerta: no recomendado desde las 15:00: Ráfagas de 53 km/h: condiciones peligrosas.\n\n¿Quién va? 👇 Revisa tu playa en marea.usiv.cl (link en mi perfil)\n\n🎵 Música: “Life of Riley”, Kevin MacLeod (incompetech.com) · CC BY 4.0\n\n#pesca #pescachile #costaneradeniebla #partedepesca #pescadeorilla",
+  "motivo": "Buffer: hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: layapausiv=6b2ff46301be4a856c0b472e, mareausiv=6b2bed4d01be4a856cc9e15d"
+ },
+ "tiktokBandeja": null,
+ "correo": {
+  "asunto": "Marea · publicado 2026-12-28 a las 07:05 ✅",
+  "texto": "📅 Publicado hoy:\n07:05 · Instagram Reel ✅ https://www.instagram.com/reel/DhfPu8rpdd6/\n07:05 · Instagram Historia ✅\nTikTok · Reel ❌ Buffer: hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: layapausiv=6b2ff46301be4a856c0b472e, mareausiv=6b2bed4d01be4a856cc9e15d\n07:08 · Instagram Especie de la semana ✅ https://www.instagram.com/p/DhfQN5kj8mN/\n📘 Facebook: la página Marea lo comparte automáticamente desde Instagram, a la misma hora.\n\n———\nCopia y pega en WhatsApp:\n\n🎣 *Parte de pesca de hoy · Marea*\n\n🏖️ Parte de hoy en Costanera de Niebla: 81/100 🔥 (excelente). La mejor ventana es de 07:00 a 09:00, con marea bajando y amanecer. ⚠️ Alerta: no recomendado desde las 15:00: Ráfagas de 53 km/h: condiciones peligrosas.\n\n¿Quién va? 👇\nRevisa tu playa, la marea y el color del agua en 👉 marea.usiv.cl\n📲 Síguenos en IG y TikTok @mareausiv\n\n———\n📱 TIKTOK: hoy el video no se publicó en TikTok: Buffer: hay varios canales de TikTok; define la variable BUFFER_CANAL_ID con uno de: layapausiv=6b2ff46301be4a856c0b472e, mareausiv=6b2bed4d01be4a856cc9e15d\nVideo: https://usiv-code.github.io/marea/reel-2026-12-28.mp4"
+ }
+}
