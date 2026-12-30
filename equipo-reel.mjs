@@ -14,6 +14,7 @@ import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import * as audio from './audio.mjs';
 import { postPorId } from './equipo.mjs';
+import * as especial from './especial.mjs';
 
 const FPS = 30;
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
@@ -209,14 +210,16 @@ export async function generarReel(id, dir) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'marea-equipo-'));
   try {
     const ctx = await browser.newContext({ locale: 'es-CL', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' });
-    for (const x of p.productos) { x.foto = await fotoProducto(ctx, x.enlace); x.qr = qr(x.enlace); }
+    const esp = especial.esEspecial(p);
+    if (esp) { await especial.completarDatos(browser, p, log); if (p.qr) p.qr = qr(p.qr); }
+    else for (const x of p.productos) { x.foto = await fotoProducto(ctx, x.enlace); x.qr = qr(x.enlace); }
     await ctx.close();
-    const es = escenas(p);
+    const es = esp ? especial.escenasReel(p) : escenas(p);
     let t = 0.3;
     const voces = [];
     for (const e of es) {
       const v = await audio.prepararVoz([{ t: 0, texto: e.texto }], log);
-      const dur = Math.max(e.tipo === 'cierre' ? 4.5 : 2.8, (v ? v.duracion - 0.5 : 4));
+      const dur = Math.max(e.tipo === 'cierre' ? 4.5 : e.tipo === 'datos' ? 6 : 2.8, (v ? v.duracion - 0.5 : 4));
       if (v) for (const x of v.voces) voces.push({ ...x, t: t + 0.15 });
       Object.assign(e, { ini: t, dur });
       t += dur + 0.05;
@@ -225,7 +228,7 @@ export async function generarReel(id, dir) {
     const frames = path.join(tmp, 'f');
     fs.mkdirSync(frames);
     const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-    await page.setContent(html(p, es), { waitUntil: 'load' });
+    await page.setContent(esp ? especial.htmlReel(p, es) : html(p, es), { waitUntil: 'load' });
     await page.waitForTimeout(400);
     const N = Math.round(total * FPS);
     for (let i = 0; i < N; i++) {
@@ -242,9 +245,10 @@ export async function generarReel(id, dir) {
     const archivo = `equipo-${id}-reel.mp4`;
     const musica = await audio.musicaDelDia(p.fecha, log);
     audio.mezclar(mudo, path.join(dir, archivo), voces, musica, log);
-    const fotos = p.productos.filter((x) => x.foto).length;
-    log(`Reel listo: ${archivo} (${total.toFixed(1)} s · fotos ${fotos}/${p.productos.length})`);
-    const post = { id, archivo, reel: true, fotos, guion: es.map((e) => e.texto), ig: textoReel(p, musica?.tema, datos.avisoReel || datos.aviso) };
+    const fotos = esp ? 0 : p.productos.filter((x) => x.foto).length;
+    log(`Reel listo: ${archivo} (${total.toFixed(1)} s${esp ? '' : ` · fotos ${fotos}/${p.productos.length}`})`);
+    const ig = esp ? especial.textoEspecial(p, musica?.tema && audio.creditoMusica(musica.tema)) : textoReel(p, musica?.tema, datos.avisoReel || datos.aviso);
+    const post = { id, archivo, reel: true, fotos, guion: es.map((e) => e.texto), ig, ...(esp && { datos: es.filter((e) => e.filas).map((e) => e.filas) }) };
     fs.writeFileSync(path.join(dir, `equipo-${id}-reel.json`), JSON.stringify(post, null, 1));
     return post;
   } finally {

@@ -61,6 +61,11 @@ jobs:
           if [ -n "${{ github.event.inputs.id }}" ]; then echo "id=${{ github.event.inputs.id }}" >> "$GITHUB_OUTPUT"; echo "Elegido a mano: ${{ github.event.inputs.id }}"
           else node equipo.mjs --pendiente; fi
 
+      - name: Formato (el del post si lo trae; si no, el elegido)
+        id: fmt
+        if: steps.toca.outputs.id != ''
+        run: node equipo.mjs --formato "${{ steps.toca.outputs.id }}"
+
       - uses: actions/setup-node@v4
         if: steps.toca.outputs.id != ''
         with:
@@ -73,8 +78,8 @@ jobs:
           npm ci --ignore-scripts
           npx playwright install --with-deps chromium
 
-      - name: Generar el reel (voz, fotos de Mercado Libre y QR)
-        if: steps.toca.outputs.id != '' && env.FORMATO == 'reel'
+      - name: Generar el reel (voz, fotos y QR; o escenas de una pieza especial)
+        if: steps.toca.outputs.id != '' && steps.fmt.outputs.formato == 'reel'
         env:
           EDGE_TTS_BIN: /home/runner/voz/bin/edge-tts
           QR_PY: /home/runner/voz/bin/python
@@ -86,7 +91,7 @@ jobs:
           cat medios/equipo-*-reel.json
 
       - name: Generar el carrusel
-        if: steps.toca.outputs.id != '' && env.FORMATO == 'carrusel'
+        if: steps.toca.outputs.id != '' && steps.fmt.outputs.formato == 'carrusel'
         run: |
           node equipo.mjs --texto "${{ steps.toca.outputs.id }}"
           node equipo.mjs --generar "${{ steps.toca.outputs.id }}" medios

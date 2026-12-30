@@ -245,6 +245,175 @@
     "texto": "¡Feliz Navidad de parte de Marea! 🎄 Para estrenar en el verano, tres cosas que no pueden faltar en la caja, en Mercado Libre:\n\n• Cuchara Pokee de 15 g ($4.490)\n• 10 líderes de acero de 30 cm ($6.655)\n• 25 plomos oliva ($3.690)\n\nTodo por menos de $15 mil. ¡Felices fiestas y buena pesca!"
    },
    "hashtags": "#navidad #pescachile #pesca #vacaciones"
+  },
+  {
+   "id": "agresivo-1-anio-nuevo",
+   "tipo": "especial",
+   "formato": "reel",
+   "fecha": "2026-12-30",
+   "hora": "19:00",
+   "aprobado": true,
+   "emoji": "🎆",
+   "titulo": "¿A qué hora pescar en Año Nuevo?",
+   "qr": "https://marea.usiv.cl/?utm_source=instagram&utm_medium=reel&utm_campaign=modo-agresivo",
+   "escenas": [
+    {
+     "chip": "PESCA DE AÑO NUEVO",
+     "titulo": [
+      "¿Vas a pescar",
+      "el 31 o el 1?"
+     ],
+     "icono": "🎆",
+     "voz": "¿Vas a pescar el 31 o el 1? Te mostramos la mejor hora."
+    },
+    {
+     "chip": "ZONA CENTRAL",
+     "titulo": [
+      "La mejor hora",
+      "el 31 y el 1"
+     ],
+     "voz": "Esta es la mejor hora en Ritoque, Caleta Portales y Santo Domingo.",
+     "datos": {
+      "lugares": [
+       "ritoque",
+       "portales",
+       "santodomingo"
+      ],
+      "dias": [
+       1,
+       2
+      ],
+      "etiquetas": [
+       "Jue 31",
+       "Vie 1"
+      ],
+      "nombres": {
+       "ritoque": "Playa Ritoque",
+       "portales": "Caleta Portales",
+       "santodomingo": "Santo Domingo"
+      }
+     }
+    },
+    {
+     "chip": "CORVINA EN TEMPORADA",
+     "titulo": [
+      "La corvina está",
+      "en temporada"
+     ],
+     "icono": "🐟",
+     "sub": "Búscala 2 horas antes y después de la marea alta",
+     "voz": "La corvina está en temporada: búscala dos horas antes y después de la marea alta."
+    },
+    {
+     "titulo": [
+      "¿Tu playa?",
+      "Revísala gratis"
+     ],
+     "icono": "📍",
+     "voz": "¿Tu playa? Revísala gratis en Marea."
+    },
+    {
+     "titulo": [
+      "Marea",
+      ""
+     ],
+     "sub": "Gratis, sin descargar",
+     "voz": "Marea punto usiv punto c l. ¡Feliz año nuevo y buena pesca!"
+    }
+   ],
+   "texto": "🎆 ¿Cierras el año con la caña en la mano? Estas son las mejores horas para pescar el 31 y el 1 en la zona central.\n\nLa corvina está en temporada y se pesca 2 horas antes y después de la marea alta (dato de pescador local). Revisa tu playa gratis en marea.usiv.cl (link en la bio).\n\nMáximo 3 corvinas por pescador al día. ¡Feliz año nuevo y buena pesca! 🎣\n\n#pescachile #corvina #pescadeorilla #surfcasting #añonuevo #mareausiv",
+   "textoTikTok": "¿A qué hora pescar el 31? 🎆 La corvina sale 2 h antes y después de la pleamar. Tu playa, gratis en Marea (link en el perfil) #pescachile #corvina #surfcasting #añonuevo"
+  },
+  {
+   "id": "agresivo-2-cinco-playas",
+   "tipo": "especial",
+   "formato": "carrusel",
+   "fecha": "2026-12-31",
+   "hora": "12:30",
+   "aprobado": true,
+   "emoji": "🎣",
+   "titulo": "5 playas para cerrar el año pescando",
+   "escenas": [
+    {
+     "icono": "🎣",
+     "titulo": [
+      "5 playas para cerrar",
+      "el año pescando"
+     ]
+    },
+    {
+     "icono": "🏖️",
+     "titulo": [
+      "Playa Ritoque",
+      "Quintero"
+     ],
+     "sub": "Corvina y lenguado"
+    },
+    {
+     "icono": "⚓",
+     "titulo": [
+      "Caleta Portales",
+      "Valparaíso"
+     ],
+     "sub": "Pejerrey de mar, jurel y cabinza"
+    },
+    {
+     "icono": "🏖️",
+     "titulo": [
+      "Playa Santo Domingo",
+      ""
+     ],
+     "sub": "Corvina y lenguado"
+    },
+    {
+     "icono": "🏖️",
+     "titulo": [
+      "Playa El Faro",
+      "La Serena"
+     ],
+     "sub": "Corvina y lenguado"
+    },
+    {
+     "icono": "🌊",
+     "titulo": [
+      "Desembocadura",
+      "Río Biobío"
+     ],
+     "sub": "Corvina, róbalo y lenguado"
+    },
+    {
+     "titulo": [
+      "¿Cuál es la tuya?",
+      ""
+     ],
+     "sub": "La mejor hora para cada una, gratis en marea.usiv.cl"
+    }
+   ],
+   "texto": "Último día del año y el mar está lindo. 5 lugares de orilla para despedir 2026 pescando, de La Serena al Biobío.\n\n¿Cuál es tu playa? Escríbela en los comentarios y te decimos su mejor hora del fin de semana 👇\n\n#pescachile #pescadeorilla #playaschile #mareausiv",
+   "amano": "Responder ese mismo día cada comentario con la mejor hora del fin de semana de la playa que nombren, según Marea."
+  },
+  {
+   "id": "agresivo-4-foto-semana",
+   "tipo": "especial",
+   "formato": "imagen",
+   "fecha": "2027-01-02",
+   "hora": "12:30",
+   "aprobado": true,
+   "emoji": "📸",
+   "titulo": "Desafío Foto de la semana #mareausiv",
+   "escenas": [
+    {
+     "icono": "📸",
+     "titulo": [
+      "Foto de la semana",
+      "manda tu captura"
+     ],
+     "sub": "Publícala con #mareausiv o mándanosla por mensaje",
+     "pie": "Desafío Marea"
+    }
+   ],
+   "texto": "📸 ¡Arranca el desafío Foto de la semana!\n\n¿Pescó algo esta semana? Publícalo con #mareausiv o mándanoslo por mensaje. Cada domingo elegimos una foto y la publicamos con tu nombre (siempre te pedimos permiso antes).\n\nVale todo lo que se pesca de orilla en Chile, respetando tallas mínimas y vedas 🐟\n\n#pescachile #fotodepesca #pescadeorilla #mareausiv",
+   "amano": "Sube la imagen también como historia con el sticker de pregunta “¿Qué sacaste?” (la API de Instagram no permite stickers)."
   }
  ],
  "avisoReel": "🔗 Enlaces de afiliado: escanea el QR del video o copia el enlace de abajo. Si compras desde ahí, Marea recibe una comisión de Mercado Libre y a ti no te cuesta más."

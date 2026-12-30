@@ -38,6 +38,7 @@ function instanteChile(fecha, hora) {
 }
 
 export function textoPost(p) {
+  if (p.tipo === 'especial') return p.texto;
   const enlaces = p.productos.map((x) => `${x.nombre}: ${x.enlace.replace(/^https?:\/\//, '')}`).join('\n');
   return [p.texto, '', DATOS.aviso, enlaces, '', 'Antes de salir, revisa la mejor hora en tu playa: marea.usiv.cl', '', p.hashtags].join('\n');
 }
@@ -97,13 +98,17 @@ async function generar(id, outDir) {
   const { chromium } = await import('playwright');
   const { PEZ } = await import('./publicar-parte.mjs');
   fs.mkdirSync(outDir, { recursive: true });
-  const htmls = [htmlPortada(p, PEZ), ...p.productos.map((x, i) => htmlProducto(p, x, i, PEZ)), htmlCierre(p, PEZ)];
+  const esp = p.tipo === 'especial';
+  const alto = esp && p.formato === 'imagen' ? 1080 : 1350;
+  const htmls = esp
+    ? await (async () => { const e = await import('./especial.mjs'); return p.escenas.map((x, i) => e.htmlImagen(p, x, i, p.escenas.length, PEZ, alto)); })()
+    : [htmlPortada(p, PEZ), ...p.productos.map((x, i) => htmlProducto(p, x, i, PEZ)), htmlCierre(p, PEZ)];
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   const archivos = [];
   try {
     for (const [i, html] of htmls.entries()) {
       const archivo = `equipo-${p.id}-${i + 1}.jpg`;
-      const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
+      const page = await browser.newPage({ viewport: { width: 1080, height: alto }, deviceScaleFactor: 1 });
       await page.setContent(html, { waitUntil: 'load' });
       await page.waitForTimeout(300);
       await page.screenshot({ path: path.join(outDir, archivo), type: 'jpeg', quality: 92 });
@@ -154,6 +159,13 @@ async function publicar(id, outDir) {
       const hora = new Date().toLocaleTimeString('es-CL', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false });
       Object.assign(salida, { ok: true, estado: 'publicado', formato: 'reel', igId: pub.id, hora, link: await pp.enlace(pub.id) });
       log('Reel publicado:', pub.id);
+    } else if (post.archivos.length === 1) {
+      const { id: cont } = await pp.graph(`${base}/media`, { image_url: `${cfg.publicUrl}/${post.archivos[0]}`, caption: post.ig, access_token: cfg.igToken });
+      await esperarListo(pp, cont);
+      const pub = await pp.graph(`${base}/media_publish`, { creation_id: cont, access_token: cfg.igToken });
+      const hora = new Date().toLocaleTimeString('es-CL', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false });
+      Object.assign(salida, { ok: true, estado: 'publicado', formato: 'imagen', igId: pub.id, hora, link: await pp.enlace(pub.id) });
+      log('Imagen publicada:', pub.id);
     } else {
       const hijos = [];
       for (const a of post.archivos) {
@@ -183,7 +195,7 @@ async function publicar(id, outDir) {
       const archivo = path.join(outDir, post.archivo);
       for (let intento = 1; intento <= 2 && !tiktok?.ok; intento++) {
         try {
-          const r = await tt.subirVideo(archivo, post.ig, log, { comercial: true });
+          const r = await tt.subirVideo(archivo, p.textoTikTok || post.ig, log, { comercial: p.tipo !== 'especial' });
           const hora = new Date().toLocaleTimeString('es-CL', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false });
           tiktok = { ok: true, ...r, hora };
           log('TikTok:', JSON.stringify(r));
@@ -206,6 +218,12 @@ async function publicar(id, outDir) {
     : tiktok?.ok
     ? ['', '———', `📱 TIKTOK: el video ya está en tu bandeja de TikTok (llegó a las ${tiktok.hora}). Ábrelo en la app (Bandeja de entrada → Notificaciones del sistema), pega el "Texto publicado" de abajo y toca Publicar.`]
     : ['', '———', `📱 TIKTOK: el video no se publicó en TikTok${tiktok?.error ? ': ' + tiktok.error : '.'}`];
+  if (p.tipo === 'especial') {
+    const e = await import('./especial.mjs');
+    salida.correo = e.correoEspecial(p, salida, post, cfg.publicUrl, lineasTikTok);
+    fs.writeFileSync(path.join(outDir, `resultado-equipo-${id}.json`), JSON.stringify(salida, null, 1));
+    return;
+  }
   const historias = p.productos.map((x, i) => `${i + 1}. ${x.nombre}: ${x.enlace}`).join('\n');
   salida.correo = {
     asunto: (salida.ok ? `Marea · equipo ${p.especie} publicado${salida.hora ? ' a las ' + salida.hora : ''}: falta la historia con enlace` : `Marea · no se pudo publicar el equipo de ${p.especie} ⚠️`) + (tiktok?.ok && tiktok.modo === 'borrador' ? ' · TikTok en tu bandeja' : ''),
@@ -233,6 +251,14 @@ async function main() {
     const id = await pendiente();
     console.log(id ? `Toca publicar: ${id}` : 'Nada que publicar ahora');
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `id=${id}\n`);
+    return;
+  }
+  if (a.includes('--formato')) {
+    // Formato del post: el suyo si lo tiene (especiales); si no, el elegido al disparar el flujo (reel por defecto).
+    const f = postPorId(arg('--formato')).formato || process.env.FORMATO || 'reel';
+    const formato = f === 'imagen' ? 'carrusel' : f;
+    console.log(`Formato: ${formato}`);
+    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `formato=${formato}\n`);
     return;
   }
   if (a.includes('--texto')) return console.log(textoPost(postPorId(arg('--texto'))));
