@@ -161,11 +161,11 @@ export function htmlReel(p, es) {
   .qr small{display:block;margin-top:20px;font-size:40px;color:#ffcc33}
   .h2p{position:absolute;top:170px;left:40px;right:40px;margin:0;text-align:center;font-size:68px;line-height:1.08;text-shadow:0 6px 24px rgba(0,0,0,.5)}
   .h2p b{color:#ffcc33}
-  .cel{position:absolute;left:198px;top:380px;width:684px;height:1452px;border-radius:84px;background:#111;box-shadow:0 30px 80px rgba(0,0,0,.6);padding:12px;box-sizing:border-box}
+  .cel{position:absolute;left:198px;top:350px;width:684px;height:1452px;border-radius:84px;background:#111;box-shadow:0 30px 80px rgba(0,0,0,.6);padding:12px;box-sizing:border-box}
   .pant{position:relative;width:660px;height:1428px;border-radius:72px;overflow:hidden;background:#f2f2f7}
   .pant img{position:absolute;inset:0;width:100%;height:100%;display:none}
   .toque{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(255,204,51,.45);border:6px solid #ffcc33;display:none}
-  [data-tipo="pantalla"] .nota{top:1850px;font-size:26px}
+  [data-tipo="pantalla"] .nota{top:1812px;font-size:26px}
   [data-tipo="cierre"] .sub{top:1580px;font-size:48px}
   .barra{position:absolute;left:60px;right:60px;bottom:60px;height:8px;border-radius:4px;background:rgba(255,255,255,.2)}
   .barra i{display:block;height:100%;width:0;background:#ffcc33;border-radius:4px}
