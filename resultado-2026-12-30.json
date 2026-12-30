@@ -5,34 +5,30 @@
  "error": null,
  "resultados": [
   {
-   "hora": "07:05",
    "tipo": "Reel",
    "archivo": "reel-2026-12-30.mp4",
    "estado": "publicado",
-   "id": "18040891385672329",
+   "hora": "07:05",
    "link": "https://www.instagram.com/reel/DhkZXHdKips/"
   },
   {
-   "hora": "07:06",
    "tipo": "Historia",
    "archivo": "reel-2026-12-30.mp4",
    "estado": "publicado",
-   "id": "18115135856305318"
+   "hora": "07:06"
   },
   {
-   "hora": "07:07",
    "tipo": "TikTok · Reel",
    "archivo": "reel-2026-12-30.mp4",
    "estado": "publicado",
-   "modo": "buffer",
+   "hora": "07:07",
    "link": "https://tiktok.com/@mareausiv/video/7725036429490834709"
   },
   {
-   "hora": "07:10",
    "tipo": "Pesca responsable",
    "archivo": "normativa-sierra-2026-12-30.jpg",
    "estado": "publicado",
-   "id": "18123751060771291",
+   "hora": "07:10",
    "link": "https://www.instagram.com/p/DhkaAZDjzxS/"
   }
  ],
