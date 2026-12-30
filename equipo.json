@@ -414,6 +414,201 @@
    ],
    "texto": "📸 ¡Arranca el desafío Foto de la semana!\n\n¿Pescó algo esta semana? Publícalo con #mareausiv o mándanoslo por mensaje. Cada domingo elegimos una foto y la publicamos con tu nombre (siempre te pedimos permiso antes).\n\nVale todo lo que se pesca de orilla en Chile, respetando tallas mínimas y vedas 🐟\n\n#pescachile #fotodepesca #pescadeorilla #mareausiv",
    "amano": "Sube la imagen también como historia con el sticker de pregunta “¿Qué sacaste?” (la API de Instagram no permite stickers)."
+  },
+  {
+   "id": "agresivo-3-proposito-2027",
+   "tipo": "especial",
+   "formato": "reel",
+   "fecha": "2027-01-01",
+   "hora": "19:00",
+   "aprobado": true,
+   "emoji": "🎣",
+   "titulo": "Propósito 2027: no ir a la mala",
+   "qr": "https://marea.usiv.cl/?utm_source=instagram&utm_medium=reel&utm_campaign=modo-agresivo",
+   "escenas": [
+    {
+     "chip": "PROPÓSITOS 2027",
+     "titulo": [
+      "Propósitos 2027",
+      "de un pescador:"
+     ],
+     "sub": "❌ Ir a la mala\n❌ Llegar cuando ya pasó la marea",
+     "dur": 3.5
+    },
+    {
+     "titulo": [
+      "Así se evita:",
+      ""
+     ],
+     "pantalla": [
+      {
+       "abrir": "ritoque"
+      },
+      {
+       "esperar": 1800
+      }
+     ]
+    },
+    {
+     "titulo": [
+      "✅ Salir a la",
+      "hora buena"
+     ],
+     "sub": "Gratis en marea.usiv.cl",
+     "dur": 4.5
+    }
+   ],
+   "texto": "Propósito 2027: cero salidas a la mala 😅 Marea te dice la mejor hora en tu playa según la marea, la luna y el viento. Gratis, sin descargar (link en la bio).\n\n#pescachile #pescadeorilla #propósitos2027 #mareausiv",
+   "textoTikTok": "Propósito 2027: no ir a la mala 🎣 #pescachile #pescadeorilla #humorpesca"
+  },
+  {
+   "id": "agresivo-5-corvina-pleamar",
+   "tipo": "especial",
+   "formato": "reel",
+   "fecha": "2027-01-03",
+   "hora": "19:00",
+   "aprobado": true,
+   "emoji": "🐟",
+   "titulo": "Corvina: cómo ver la pleamar en Marea",
+   "qr": "https://marea.usiv.cl/?utm_source=instagram&utm_medium=reel&utm_campaign=modo-agresivo",
+   "escenas": [
+    {
+     "chip": "CORVINA",
+     "titulo": [
+      "La corvina sale con",
+      "la marea alta"
+     ],
+     "icono": "🐟",
+     "sub": "¿Cómo sé a qué hora es?",
+     "voz": "La corvina sale con la marea alta. ¿Cómo sé a qué hora es?"
+    },
+    {
+     "titulo": [
+      "Elige tu playa y",
+      "toca Corvina"
+     ],
+     "pantalla": [
+      {
+       "abrir": "ritoque"
+      },
+      {
+       "esperar": 600
+      },
+      {
+       "tocar": "Corvina"
+      },
+      {
+       "esperar": 1500
+      }
+     ],
+     "voz": "En Marea eliges tu playa y tocas Corvina. El anillo de Mejor momento ya cruza todo por ti."
+    },
+    {
+     "titulo": [
+      "Baja a la",
+      "curva de marea"
+     ],
+     "pantalla": [
+      {
+       "abrir": "ritoque"
+      },
+      {
+       "tocar": "Corvina"
+      },
+      {
+       "bajarA": "^🌊 Marea$"
+      },
+      {
+       "esperar": 2500
+      }
+     ],
+     "voz": "Bajas a la curva de marea: ahí está la pleamar. Llega dos horas antes."
+    },
+    {
+     "titulo": [
+      "Marea",
+      ""
+     ],
+     "sub": "Gratis en marea.usiv.cl",
+     "voz": "Gratis en marea punto usiv punto c l."
+    }
+   ],
+   "texto": "🐟 Corvina = marea alta. La ventana clave es de 2 horas antes a 2 horas después de la pleamar (dato de pescador local). En Marea eliges tu playa, tocas Corvina y listo.\n\nGuárdalo para tu próxima salida 📌\n\n#corvina #pescachile #surfcasting #pleamar #mareausiv"
+  },
+  {
+   "id": "agresivo-7-lee-la-playa",
+   "tipo": "especial",
+   "formato": "reel",
+   "fecha": "2027-01-05",
+   "hora": "19:00",
+   "aprobado": false,
+   "nota": "Cambió de video en la playa a ilustración de la app: espera el sí de Cristian al texto nuevo.",
+   "emoji": "🌊",
+   "titulo": "Lee la playa: canalón y pozón",
+   "qr": "https://marea.usiv.cl/?utm_source=instagram&utm_medium=reel&utm_campaign=modo-agresivo",
+   "escenas": [
+    {
+     "chip": "LEE LA PLAYA",
+     "titulo": [
+      "¿Dónde lanzo?",
+      "Te muestro en 20 s"
+     ],
+     "icono": "🌊",
+     "voz": "¿Dónde lanzo? Te muestro en veinte segundos."
+    },
+    {
+     "titulo": [
+      "El canalón:",
+      "por ahí entran"
+     ],
+     "pantalla": [
+      {
+       "abrir": "ritoque"
+      },
+      {
+       "bajarA": "Puntos clave"
+      },
+      {
+       "esperar": 1200
+      },
+      {
+       "tocar": "Canalón"
+      },
+      {
+       "esperar": 2500
+      }
+     ],
+     "voz": "El canalón es la franja de agua más oscura donde la ola no rompe. Por ahí entran los peces."
+    },
+    {
+     "chip": "POZÓN",
+     "titulo": [
+      "Mancha oscura",
+      "y redonda"
+     ],
+     "icono": "🕳️",
+     "sub": "Más profunda: ahí esperan la comida",
+     "voz": "El pozón es la mancha oscura y redonda. Es más profundo, y ahí esperan la comida."
+    },
+    {
+     "chip": "⚠️ SEGURIDAD",
+     "titulo": [
+      "Nunca te metas",
+      "al canalón"
+     ],
+     "sub": "Tiene corriente de resaca",
+     "voz": "Nunca te metas al canalón: tiene corriente de resaca."
+    },
+    {
+     "titulo": [
+      "La hora buena",
+      "te la da Marea"
+     ],
+     "sub": "Gratis en marea.usiv.cl",
+     "voz": "La hora buena te la da Marea. Gratis."
+    }
+   ],
+   "texto": "🌊 Lee la playa antes de lanzar: canalón y pozón, en 20 segundos, con la ilustración de Marea.\n\n¿Qué playa quieres que leamos la próxima? 👇\n\n#surfcasting #pescachile #pescadeorilla #leerlaplaya #mareausiv"
   }
  ],
  "avisoReel": "🔗 Enlaces de afiliado: escanea el QR del video o copia el enlace de abajo. Si compras desde ahí, Marea recibe una comisión de Mercado Libre y a ti no te cuesta más."

@@ -218,8 +218,8 @@ export async function generarReel(id, dir) {
     let t = 0.3;
     const voces = [];
     for (const e of es) {
-      const v = await audio.prepararVoz([{ t: 0, texto: e.texto }], log);
-      const dur = Math.max(e.tipo === 'cierre' ? 4.5 : e.tipo === 'datos' ? 6 : 2.8, (v ? v.duracion - 0.5 : 4));
+      const v = e.texto ? await audio.prepararVoz([{ t: 0, texto: e.texto }], log) : null;
+      const dur = Math.max(e.minimo || 0, e.tipo === 'cierre' ? 4.5 : e.tipo === 'datos' ? 6 : 2.8, (v ? v.duracion - 0.5 : e.texto ? 4 : 0));
       if (v) for (const x of v.voces) voces.push({ ...x, t: t + 0.15 });
       Object.assign(e, { ini: t, dur });
       t += dur + 0.05;
