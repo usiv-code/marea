@@ -5,34 +5,30 @@
  "error": null,
  "resultados": [
   {
-   "hora": "07:05",
    "tipo": "Reel",
    "archivo": "reel-2027-01-01.mp4",
    "estado": "publicado",
-   "id": "18104575745472465",
+   "hora": "07:05",
    "link": "https://www.instagram.com/reel/Dhpi7ATu31Z/"
   },
   {
-   "hora": "07:06",
    "tipo": "Historia",
    "archivo": "reel-2027-01-01.mp4",
    "estado": "publicado",
-   "id": "18124168687771308"
+   "hora": "07:06"
   },
   {
-   "hora": "07:07",
    "tipo": "TikTok · Reel",
    "archivo": "reel-2027-01-01.mp4",
    "estado": "publicado",
-   "modo": "buffer",
+   "hora": "07:07",
    "link": "https://tiktok.com/@mareausiv/video/7725778458575473941"
   },
   {
-   "hora": "07:10",
    "tipo": "Reel tutorial",
    "archivo": "tutorial-como-se-calcula-2027-01-01.mp4",
    "estado": "publicado",
-   "id": "18106123526416832",
+   "hora": "07:10",
    "link": "https://www.instagram.com/reel/DhpjieEhtxa/"
   },
   {
@@ -42,11 +38,10 @@
    "hora": "07:06"
   },
   {
-   "hora": "07:11",
    "tipo": "TikTok · Reel tutorial",
    "archivo": "tutorial-como-se-calcula-2027-01-01.mp4",
    "estado": "publicado",
-   "modo": "buffer",
+   "hora": "07:11",
    "link": "https://tiktok.com/@mareausiv/video/7725779608359996693"
   }
  ],
