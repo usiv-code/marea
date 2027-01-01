@@ -1,0 +1,62 @@
+{
+ "fecha": "2027-01-01",
+ "ok": true,
+ "okRedes": true,
+ "error": null,
+ "resultados": [
+  {
+   "hora": "07:05",
+   "tipo": "Reel",
+   "archivo": "reel-2027-01-01.mp4",
+   "estado": "publicado",
+   "id": "18104575745472465",
+   "link": "https://www.instagram.com/reel/Dhpi7ATu31Z/"
+  },
+  {
+   "hora": "07:06",
+   "tipo": "Historia",
+   "archivo": "reel-2027-01-01.mp4",
+   "estado": "publicado",
+   "id": "18124168687771308"
+  },
+  {
+   "hora": "07:07",
+   "tipo": "TikTok · Reel",
+   "archivo": "reel-2027-01-01.mp4",
+   "estado": "publicado",
+   "modo": "buffer",
+   "link": "https://tiktok.com/@mareausiv/video/7725778458575473941"
+  },
+  {
+   "hora": "07:10",
+   "tipo": "Reel tutorial",
+   "archivo": "tutorial-como-se-calcula-2027-01-01.mp4",
+   "estado": "publicado",
+   "id": "18106123526416832",
+   "link": "https://www.instagram.com/reel/DhpjieEhtxa/"
+  },
+  {
+   "tipo": "Historia",
+   "archivo": "tutorial-como-se-calcula-2027-01-01.mp4",
+   "estado": "publicado",
+   "hora": "07:06"
+  },
+  {
+   "hora": "07:11",
+   "tipo": "TikTok · Reel tutorial",
+   "archivo": "tutorial-como-se-calcula-2027-01-01.mp4",
+   "estado": "publicado",
+   "modo": "buffer",
+   "link": "https://tiktok.com/@mareausiv/video/7725779608359996693"
+  }
+ ],
+ "wsp": "🎣 *Parte de pesca de hoy · Marea*\n\n🏖️ Parte de hoy en Playa de Llico: 88/100 🔥 (excelente). La mejor ventana es de 21:00 a 23:00, con atardecer y marea bajando.\n\n¿Quién va? 👇\nRevisa tu playa, la marea y el color del agua en 👉 marea.usiv.cl\n📲 Síguenos en IG y TikTok @mareausiv",
+ "estado": "✅ Todo publicado en redes.\n✅ Reel: publicado a las 07:05\nhttps://www.instagram.com/reel/Dhpi7ATu31Z/\n✅ Historia: publicado a las 07:06\n✅ TikTok · Reel: publicado a las 07:07\nhttps://tiktok.com/@mareausiv/video/7725778458575473941\n✅ Reel tutorial: publicado a las 07:10\nhttps://www.instagram.com/reel/DhpjieEhtxa/\n✅ Historia: publicado a las 07:06\n✅ TikTok · Reel tutorial: publicado a las 07:11\nhttps://tiktok.com/@mareausiv/video/7725779608359996693\n📘 Facebook: la página Marea lo comparte automáticamente desde Instagram, a la misma hora.\nReel/imagen de hoy: https://usiv-code.github.io/marea/reel-2027-01-01.mp4",
+ "caption": "🏖️ Parte de hoy en Playa de Llico: 88/100 🔥 (excelente). La mejor ventana es de 21:00 a 23:00, con atardecer y marea bajando.\n\n¿Quién va? 👇 Revisa tu playa en marea.usiv.cl (link en la bio)\n\n🎵 Música: “Amazing Plan”, Kevin MacLeod (incompetech.com) · CC BY 4.0\n\n#pesca #pescachile #playadellico #partedepesca #pescadeorilla",
+ "tiktokManual": null,
+ "tiktokBandeja": null,
+ "correo": {
+  "asunto": "Marea · publicado 2027-01-01 a las 07:05 ✅",
+  "texto": "📅 Publicado hoy:\n07:05 · Instagram Reel ✅ https://www.instagram.com/reel/Dhpi7ATu31Z/\n07:06 · Instagram Historia ✅\n07:07 · TikTok · Reel ✅ https://tiktok.com/@mareausiv/video/7725778458575473941\n07:10 · Instagram Reel tutorial ✅ https://www.instagram.com/reel/DhpjieEhtxa/\n07:06 · Instagram Historia ✅\n07:11 · TikTok · Reel tutorial ✅ https://tiktok.com/@mareausiv/video/7725779608359996693\n📘 Facebook: la página Marea lo comparte automáticamente desde Instagram, a la misma hora.\n\n———\nCopia y pega en WhatsApp:\n\n🎣 *Parte de pesca de hoy · Marea*\n\n🏖️ Parte de hoy en Playa de Llico: 88/100 🔥 (excelente). La mejor ventana es de 21:00 a 23:00, con atardecer y marea bajando.\n\n¿Quién va? 👇\nRevisa tu playa, la marea y el color del agua en 👉 marea.usiv.cl\n📲 Síguenos en IG y TikTok @mareausiv"
+ }
+}
